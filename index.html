@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>창의글쓰기 쓰는 방법을 알아봅시다.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b1e28; --bg:#f6f8fb; --line:#e6e8ee; --brand:#3da9fc;
+  --note:#fffef5; --yellow:#fff4a3; --mint:#c9f7d0; --peach:#ffdcca; --lilac:#eadcff;
+  --box:#f7fbff; --boxline:#cfe4ff; --ok:#16a34a; --no:#ef4444;
+}
+*{box-sizing:border-box}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,Segoe UI,Roboto,Apple SD Gothic Neo,sans-serif}
+.wrapper{max-width:920px;margin:20px auto;padding:0 16px}
+.toolbar{display:flex;justify-content:flex-end;margin:8px 0 12px}
+.toolbar button{border:1px solid var(--line);background:white;border-radius:10px;padding:8px 12px;cursor:pointer}
+.page{
+  background:white;border-radius:16px;box-shadow:0 10px 22px rgba(0,0,0,.08);
+  padding:20px 24px;margin:0 auto 22px;min-height:1120px;page-break-after:always;position:relative
+}
+.header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.badge{background:var(--brand);color:white;font-weight:800;border-radius:999px;padding:6px 12px;font-size:14px}
+.h1{font-size:24px;line-height:1.2;margin:0;font-weight:800}
+.lead{margin:2px 0 10px;color:#465062;font-size:14px}
+.hr{height:1px;background:var(--line);margin:10px 0}
+
+/* Title bar with pencil icon */
+.titlebar{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#eef6ff,#fff);
+  border:1px solid var(--boxline);border-radius:12px;padding:6px 10px;font-weight:800;margin:6px 0 10px}
+.pencil{width:26px;height:26px}
+.label{font-weight:800}
+.sub{font-size:13px;color:#475569;margin-left:auto}
+
+/* Concept boxes */
+.box{border:2px solid var(--boxline);background:var(--box);border-radius:14px;padding:12px 14px;position:relative;overflow:hidden}
+.box h2{margin:0 0 6px;font-size:18px}
+.box.important h2{font-size:20px}
+.illus{position:absolute;right:10px;bottom:8px;opacity:.35}
+.illus svg{width:84px;height:84px}
+
+/* highlight colors (no connectors emphasized) */
+.hl{padding:0 .15em;border-radius:.35em}
+.hl-yellow{background:linear-gradient(180deg,rgba(0,0,0,0) 60%, var(--yellow) 60%)}
+.hl-mint{background:linear-gradient(180deg,rgba(0,0,0,0) 60%, var(--mint) 60%)}
+.hl-peach{background:linear-gradient(180deg,rgba(0,0,0,0) 60%, var(--peach) 60%)}
+.hl-lilac{background:linear-gradient(180deg,rgba(0,0,0,0) 60%, var(--lilac) 60%)}
+
+/* wing rows */
+.annot{display:grid;grid-template-columns:1fr 250px;gap:12px;align-items:start;margin-bottom:10px}
+.text{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+.text p{margin:8px 0;line-height:1.7}
+.wing{background:var(--note);border:1px solid #f0e6b2;border-radius:12px;padding:8px 10px;position:relative;font-size:13px}
+.wing b{display:block;margin-bottom:2px}
+.wing::before{content:""; position:absolute; left:-10px; top:14px; border-top:9px solid transparent; border-bottom:9px solid transparent; border-right:10px solid #f0e6b2;}
+.wing::after{content:""; position:absolute; left:-8px; top:14px; border-top:8px solid transparent; border-bottom:8px solid transparent; border-right:8px solid var(--note);}
+
+/* Concept 3 fill-in */
+.fill{display:inline-block;min-width:7em;border:0;border-bottom:2px dashed #9aa4b2;background:#fff;padding:2px 4px;border-radius:6px}
+.fill:focus{outline:none;background:#f9fbff}
+.check{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid #9aa4b2;vertical-align:middle;margin-left:6px;position:relative}
+.check.ok{border-color:var(--ok);background:radial-gradient(circle at 50% 50%, var(--ok) 55%, transparent 56%)}
+.small{font-size:13px;color:#4b5563}
+ol{margin:6px 0 0 18px}
+li{margin:4px 0}
+
+/* print */
+@page{size:A4;margin:16mm}
+@media print{
+  body{background:white}
+  .page{box-shadow:none;border-radius:0;min-height:0;margin:0;padding:0}
+  .toolbar{display:none}
+  .illus{opacity:.25}
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="toolbar">
+    <button onclick="window.print()">🖨️ 인쇄/저장</button>
+  </div>
+
+  <!-- PAGE 1 -->
+  <section class="page">
+    <div class="header">
+      <span class="badge">슬기로운 독서생활 Ⅱ</span>
+      <h1 class="h1">창의글쓰기 쓰는 방법을 알아봅시다.</h1>
+    </div>
+    <p class="lead">창의글쓰기의 개념과 쓰는 방법 알아보기.</p>
+
+    <!-- 아이콘1: 개념1 -->
+    <div class="titlebar">
+      <svg class="pencil" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 21l3.5-1 11-11-2.5-2.5-11 11L3 21z" stroke="#0ea5e9" stroke-width="1.5" fill="#93c5fd"/>
+        <path d="M14 5l2.5 2.5 2-2a2 2 0 0 0 0-2.8l-.2-.2a2 2 0 0 0-2.8 0l-2 2z" fill="#fde68a" stroke="#f59e0b" stroke-width="1"/>
+      </svg>
+      <span class="label">1 · 창의글쓰기란?</span>
+      <span class="sub">개념1</span>
+    </div>
+    <div class="box important">
+      <h2>개념</h2>
+      <p style="font-size:17px"><b>창의 글쓰기</b>는 책의 줄거리를 적는 것이 아니라, 책의 내용을 <b>나의 삶과 연결</b>하고, 책을 통해 <b>나를 성찰</b>하며, 느낀 감정을 <b>솔직하고 따뜻한 말</b>로 쓰는 글입니다.</p>
+      <div class="illus" aria-hidden="true">
+        <!-- Open book illustration -->
+        <svg viewBox="0 0 120 120">
+          <rect x="8" y="28" width="44" height="64" rx="6" fill="#e0f2fe" stroke="#93c5fd"/>
+          <rect x="68" y="28" width="44" height="64" rx="6" fill="#e0f2fe" stroke="#93c5fd"/>
+          <line x1="60" y1="24" x2="60" y2="98" stroke="#60a5fa" stroke-width="3"/>
+          <path d="M10 40h40M10 52h36M70 40h40M70 52h36" stroke="#60a5fa" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 아이콘2: 개념2 / 예시 글 분석 -->
+    <div class="titlebar" style="margin-top:12px">
+      <svg class="pencil" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 21l3.5-1 11-11-2.5-2.5-11 11L3 21z" stroke="#0ea5e9" stroke-width="1.5" fill="#93c5fd"/>
+        <path d="M14 5l2.5 2.5 2-2a2 2 0 0 0 0-2.8l-.2-.2a2 2 0 0 0-2.8 0l-2 2z" fill="#fde68a" stroke="#f59e0b" stroke-width="1"/>
+      </svg>
+      <span class="label"> 2 · 다음 학생의 글을 읽고 창의글쓰기를 하는 방법을 알아봅시다.</span>
+      <span class="sub">개념2</span>
+    </div>
+
+    <!-- 예시 글 + 날개 -->
+    <div class="annot">
+      <div class="text">
+        <p><span class="hl hl-yellow"><b>사람들이 생각하는 사람의 기준은 무엇일까?</b></span> 기준과 관련된 책 중에서 내가 읽었던 <i>몬스터 차일드</i>라는 책이 있다. 그래서 나는 이 책과 관련하여 나의 생각을 글에 담아보고 싶다.</p>
+      </div>
+      <div class="wing"><b>도입 & 핵심질문</b>글의 시작은 질문으로, 목적은 한 줄로.</div>
+    </div>
+
+    <div class="annot">
+      <div class="text">
+        <p class="hl hl-lilac">평범함, 보통, 정상이란 것은 자세히는 알지 못하지만 뜻은 짐작할 수 있다. 세 가지의 공통점은 모두 일반사람의 정상적인, 병을 앓지 않고 다르지 않게 살아가는 사람들을 칭할 때 쓰는 말이라는 것이다.</p>
+      </div>
+      <div class="wing"><b>핵심질문에 대한 대답</b>(나의 생각으로 풀기)</div>
+    </div>
+
+    <div class="annot">
+      <div class="text">
+        <p>하지만 ‘평범함’은 어렵지 않게 산다는 느낌. 반면 ‘보통’과 ‘정상’은 좋게 들릴 때도, 상처가 될 때도 있다. 말하기에 따라 좋은 말이 되기도, 나쁜 말이 되기도 한다.</p>
+        <p>사람들은 자기와 다른 사람을 평범함·보통·정상으로 나누기도 한다. “너는 평범하지 않아, 우리와 어울릴 수 없어.”와 같은 말은 차별이 될 수 있다. 말로 사람을 몰아가며 괴롭히는 일을 떠올리니 마음이 괴로워졌다.</p>
+      </div>
+      <div></div>
+    </div>
+
+    <div class="annot">
+      <div class="text">
+        <p class="hl hl-mint">3학년 때, 수업 시간에 활동을 잘 하지 못하고 친구들과 어울리기 어려워하는 한 친구가 있었다. 아이들은 겉모습만 보고 모둠 활동에서 기회를 주지 않았다. 나는 ‘왜 싫어할까?’가 궁금해졌다.</p>
+      </div>
+      <div class="wing"><b>나의 경험</b>사건 → 느낌 → 깨달음.</div>
+    </div>
+
+    <div class="annot">
+      <div class="text">
+        <p class="hl hl-mint">한 번 그 아이를 챙겨 주었을 때 ‘망했다’는 생각이 들었다. 그러나 그 친구의 착한 모습을 보며 마음이 따뜻해졌고, 그 친구는 사실 두려웠을지도 모른다고 깨달았다. 나는 나 자신이 부끄러워졌다.</p>
+      </div>
+      <div class="wing"><b>생각의 변화</b>처음 생각 → 새 깨달음.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page">
+
+    <div class="annot">
+      <div class="text">
+        <p class="hl hl-peach">책에서도 연우의 진짜 모습을 보고 친구가 되는 하늬의 모습이 생각났다. 하늬는 “나는 이미 정상”이라는 말을 듣고 자아와 화합하여 진짜 행복을 느꼈다.</p>
+      </div>
+      <div class="wing"><b>책의 장면(인용)</b>1~2문장으로 요약·인용.</div>
+    </div>
+
+    <div class="annot">
+      <div class="text">
+        <p class="hl hl-lilac">정상으로 보일 때와, 있는 그대로의 나를 존중할 때 중 어느 때가 더 행복할까? 나는 있는 그대로의 나를 존중할 때 더 행복하다고 생각한다. 나는 한때 외모를 스스로 지적하며 힘들어했다. 그러나 하늬가 자신의 모습을 존중하려고 애쓰는 장면을 보며 나도 긍정적으로 생각하려고 했다. ‘하늬와 다르게 평범한 나는 더 나를 사랑할까?’라는 질문이 떠올랐다. 그래서 나는 <b>매일 아침</b> 거울 앞에서 <b>미소 짓고 나를 칭찬</b>하겠다. 있는 모습 그대로의 나를 사랑할 때 타인을 존중하는 마음도 자랄 것이다.</p>
+      </div>
+      <div class="wing"><b>생각 키우기 문장으로 나의 경험과 연관지어 적기</b>비교·가정 + 경험 연결 + 작은 실천.</div>
+    </div>
+
+    <div class="annot">
+      <div class="text">
+        <p>나는 서로 다른 사람들을 돕는 <b>사회복지사 작가</b>라는 꿈이 생겼다. 세상에 서로 다른 존재를 이해하는 길이 넓어지면 우리 사회는 더 존중하는 사회가 될 것이다. 또한 나는 ‘정상, 평범, 보통’의 기준에 나를 지나치게 맞추지는 않았는지 되돌아보았다.</p>
+      </div>
+      <div class="wing"><b>실천과 연결하기</b>꿈·사회로 생각 확장.</div>
+    </div>
+
+    <div class="annot">
+      <div class="text">
+        <p class="hl hl-yellow">이 세상의 모든 사람에게 자유와 존중이 함께하길 바란다. 나의 자아야, 그동안 스스로에게 준 상처 미안해! 앞으로는 꼭 너를 사랑하려고 애쓸게. 나부터 타인 존중을 실천하여, 서로를 가로막는 장벽이 소통과 믿음으로 무너지기를 꿈꾼다.</p>
+      </div>
+      <div class="wing"><b>정리 및 실천, 다짐하는 문장이 들어갈 수 있도록 하기.</b>핵심 질문에 대한 나의 생각 재진술 + 다짐.</div>
+    </div>
+
+    <!-- 아이콘3: 개념3 박스 (중요 + 큰 글씨 + 그림 + 빈칸) -->
+    <div class="titlebar" style="margin-top:10px">
+      <svg class="pencil" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 21l3.5-1 11-11-2.5-2.5-11 11L3 21z" stroke="#0ea5e9" stroke-width="1.5" fill="#93c5fd"/>
+        <path d="M14 5l2.5 2.5 2-2a2 2 0 0 0 0-2.8l-.2-.2a2 2 0 0 0-2.8 0l-2 2z" fill="#fde68a" stroke="#f59e0b" stroke-width="1"/>
+      </svg>
+      <span class="label"> 3 · 창의글쓰기를 쓰는 방법을 정리해 봅시다.</span>
+      <span class="sub">개념3</span>
+    </div>
+
+    <div class="box important" style="font-size:17px">
+      <ol>
+        <li><input class="fill" data-answers="핵심질문;핵심 질문" aria-label="빈칸1">을 찾는다. <span class="check" aria-hidden="true"></span></li>
+        <li><b>독자/목적</b>을 정한다.</li>
+        <li>글의 <input class="fill" data-answers="종류" aria-label="빈칸2">를 정한다. <span class="small">(에세이, 편지, 인터뷰, 뒷이야기 등)</span> <span class="check" aria-hidden="true"></span></li>
+        <li>책의 장면(문장 인용하기), 나의 경험(사건→느낌→깨달음), <input class="fill" data-answers="생각키우기;생각 키우기" aria-label="빈칸3"> (상상·가정·질문·실천 등)을 넣는다. <span class="check" aria-hidden="true"></span></li>
+      </ol>
+      <div class="illus" aria-hidden="true">
+        <!-- Checklist illustration -->
+        <svg viewBox="0 0 120 120">
+          <rect x="18" y="16" width="84" height="90" rx="8" fill="#e8f7ff" stroke="#93c5fd"/>
+          <rect x="30" y="30" width="60" height="6" rx="3" fill="#60a5fa"/>
+          <rect x="30" y="46" width="44" height="6" rx="3" fill="#60a5fa"/>
+          <rect x="30" y="62" width="52" height="6" rx="3" fill="#60a5fa"/>
+          <path d="M28 84l6 6 12-12" stroke="#10b981" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <p class="small" style="margin-top:8px">✅ 빈칸에 정확한 낱말을 쓰면 초록 점이 켜집니다. </p>
+    <p class="small"></p>
+  </section>
+</div>
+
+<script>
+function norm(s){return s.replace(/\\s+/g,'').trim();}
+function handleFill(el){
+  const ans = (el.dataset.answers||'').split(';').map(a=>norm(a));
+  const ok = ans.includes(norm(el.value));
+  const check = el.nextElementSibling && el.nextElementSibling.classList.contains('check')
+      ? el.nextElementSibling
+      : (el.parentElement.querySelector('.check')||null);
+  if(check){check.classList.toggle('ok', ok);}
+}
+document.querySelectorAll('.fill').forEach(el=>{
+  el.addEventListener('input', ()=>handleFill(el));
+});
+</script>
+</body>
+</html>
